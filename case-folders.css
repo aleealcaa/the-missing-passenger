@@ -1,0 +1,66 @@
+/* Original tall kraft folders: exposed tabs remain real, keyboard-accessible controls. */
+.hero.has-case-folders {min-height:880px;}
+.case-folder-stack {position:absolute;right:40px;top:512px;width:31%;height:304px;color:var(--ink);}
+.case-folder-papers {position:relative;width:100%;height:248px;isolation:isolate;}
+.case-folder {
+ position:absolute;display:block;top:16px;left:0;width:54%;height:224px;
+ padding:32px 16px 16px;text-align:left;color:var(--ink);border:0;border-radius:1px;
+ background:transparent;font:13px/1.5 var(--label-font);cursor:pointer;
+ transform-origin:50% 95%;transition:transform 240ms ease-out;
+}
+.case-folder::before {
+ content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-color:var(--paper-edge);background-image:var(--grain),linear-gradient(90deg,transparent 11%,color-mix(in srgb,var(--ink) 14%,transparent) 12%,transparent 14%),linear-gradient(135deg,color-mix(in srgb,var(--paper-light) 25%,transparent),transparent 40%);
+ clip-path:polygon(0 8%,9% 8%,9% 0,74% 0,82% 8%,100% 8%,100% 100%,0 100%);
+ box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 18%,transparent);
+}
+.case-folder::after {content:'';position:absolute;left:8px;right:8px;bottom:-3px;height:3px;background:var(--desk);opacity:.5;pointer-events:none;}
+.case-folder-records {left:44%;top:0;z-index:1;transform:rotate(8deg);filter:drop-shadow(3px 5px 3px color-mix(in srgb,var(--night) 55%,transparent));}
+.case-folder-witnesses {left:29%;top:8px;z-index:2;transform:rotate(4deg);filter:drop-shadow(3px 5px 3px color-mix(in srgb,var(--night) 55%,transparent));}
+.case-folder-witnesses::before {background-color:var(--paper);}
+.case-folder-photos {left:14%;top:16px;z-index:3;transform:rotate(.7deg);filter:drop-shadow(3px 5px 3px color-mix(in srgb,var(--night) 55%,transparent));}
+.case-folder-photos::before {background-color:var(--paper-edge);}
+.case-folder-main {left:0;top:24px;z-index:4;transform:rotate(-5deg);filter:drop-shadow(5px 8px 4px color-mix(in srgb,var(--night) 60%,transparent));}
+.case-folder-main::before {background-color:var(--paper);}
+.case-folder-tab {position:absolute;top:48px;right:10px;font:12px/1.4 var(--label-font);writing-mode:vertical-rl;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;}
+.case-folder-main .case-folder-tab {left:24px;right:auto;top:5px;writing-mode:horizontal-tb;font-size:12px;}
+.case-folder-index {position:absolute;bottom:16px;left:16px;font:9px/1.4 var(--label-font);letter-spacing:1px;opacity:.7;}
+.case-folder-kicker {display:block;margin-bottom:8px;font:11px/1.4 var(--label-font);letter-spacing:1px;}
+.case-folder-title {display:block;padding:8px 0;font:700 32px/.95 var(--title-font);letter-spacing:.5px;border-block:1px solid var(--ink);}
+.case-folder-subtitle {display:block;margin-top:8px;font:9px/1.4 var(--label-font);letter-spacing:.5px;}
+.case-folder-open {display:flex;justify-content:space-between;align-items:center;margin-top:16px;font:13px/1.4 var(--label-font);text-decoration:underline;text-underline-offset:4px;}
+.case-folder-start {position:absolute;right:8px;bottom:-12px;background:var(--sticky);border:1px solid var(--ink);padding:4px 8px;font:10px/1.4 var(--label-font);transform:rotate(5deg);}
+.case-folder-note {position:relative;max-width:100%;margin:16px 0 0;padding-left:8px;font:12px/1.6 var(--label-font);}
+.case-folder:hover {transform:translateY(-8px) rotate(0);}
+.case-folder:focus-visible {z-index:5;outline:3px solid var(--evidence-red);outline-offset:3px;border-radius:1px;box-shadow:none;transform:translateY(-8px) rotate(0);}
+@media (max-width:1000px) and (min-width:761px) {
+ .hero.has-case-folders {min-height:880px;}
+ .case-folder-stack {right:24px;top:512px;width:34%;}
+ .case-folder {padding:32px 12px 12px;}
+ .case-folder-title {font-size:28px;}
+ .case-folder-open {font-size:12px;}
+ .case-folder-tab {right:8px;font-size:11px;}
+ .case-folder-main .case-folder-tab {left:16px;}
+}
+@media (max-width:760px) {
+ .hero.has-case-folders {min-height:0;}
+ .case-folder-stack {position:relative;right:auto;top:auto;width:100%;height:auto;margin:48px 0 8px;}
+ .case-folder-papers {height:240px;}
+ .case-folder {height:216px;padding:32px 12px 12px;}
+ .case-folder-records {transform:rotate(5deg);}
+ .case-folder-witnesses {transform:rotate(2.5deg);}
+ .case-folder-main {transform:rotate(-3deg);}
+ .case-folder-title {font-size:28px;}
+ .case-folder-kicker {font-size:9px;}
+ .case-folder-subtitle {font-size:8px;letter-spacing:0;}
+ .case-folder-main .case-folder-tab {left:16px;font-size:10px;}
+ .case-folder-tab {font-size:10px;right:6px;letter-spacing:.5px;}
+ .case-folder-open {font-size:11px;margin-top:12px;}
+ .case-folder-start {font-size:9px;right:4px;}
+ .case-folder-note {margin-top:16px;font-size:11px;padding-left:0;}
+}
+@media (prefers-reduced-motion:reduce) {.case-folder {transition:none;}}
+
+/* A single folded-paper boat ties the files to the Aurora voyage. */
+.case-folder-boat {position:absolute;left:8px;top:-16px;width:56px;height:35px;z-index:5;pointer-events:none;transform:rotate(-8deg);filter:drop-shadow(2px 3px 1px color-mix(in srgb,var(--night) 35%,transparent));}
+@media (max-width:760px) {.case-folder-boat {width:48px;height:30px;top:-12px;}}

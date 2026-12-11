@@ -1,0 +1,53 @@
+/* Shoe-sole stamps mark a navigation trail, not evidence about the case. */
+.case-sole {display:block;width:28px;height:56px;flex-shrink:0;overflow:visible;color:var(--ink);}
+.case-sole-shape {fill:currentColor;}
+.case-sole-tread {fill:none;stroke:var(--sticky);stroke-width:2.6;stroke-linecap:square;}
+.case-trail-label {display:block;margin:0 0 8px;font:12px/1.6 var(--label-font);letter-spacing:1px;text-transform:uppercase;}
+.guide-stages.case-trail {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative;padding:0 0 8px;isolation:isolate;}
+.guide-stages.case-trail::before {content:'';position:absolute;left:8%;right:8%;top:30px;border-top:1px dashed var(--evidence-red);transform:rotate(-.6deg);z-index:-1;pointer-events:none;}
+.guide-stages.case-trail>li {padding:0;min-width:0;width:auto;border:0;}
+.case-trail-step {position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:88px;padding:8px 12px;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--paper-edge);border-radius:1px;transform:rotate(-1.3deg);box-shadow:1px 3px 0 var(--paper-edge);font:12px/1.4 var(--label-font);}
+.case-trail>li:nth-child(2) .case-trail-step {transform:rotate(1.2deg);}
+.case-trail>li:nth-child(3) .case-trail-step {transform:rotate(-.6deg);}
+.case-trail>li:nth-child(even) .case-sole {transform:rotate(8deg) scaleX(-1);}
+.case-trail>li:nth-child(odd) .case-sole {transform:rotate(-9deg);}
+.case-trail-copy {display:flex;flex-direction:column;gap:4px;min-width:0;}
+.case-trail-number {font-size:10px;letter-spacing:1px;}
+.case-trail-name {display:block;font:12px/1.4 var(--label-font);}
+.case-trail-progress {display:block;font:10px/1.4 var(--label-font);}
+.case-trail-step.is-current {background:var(--paper-light);border:2px solid var(--evidence-red);padding:7px 11px;}
+.case-trail-step.is-current::after {content:'';position:absolute;inset:3px;border:1px solid var(--evidence-red);border-radius:45% 48% 42% 46% / 15% 11% 17% 12%;pointer-events:none;}
+.case-trail-step:hover {transform:translateY(-2px) rotate(0)!important;background:var(--paper-light);}
+.case-trail-step:focus-visible {outline:3px solid var(--evidence-red);outline-offset:4px;}
+.case-margin-prints {position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.case-margin-print {position:absolute;width:24px;opacity:.12;color:var(--paper-edge);filter:url(#stamp-ink);}
+.case-margin-print .case-sole {width:24px;height:48px;color:inherit;}
+.case-margin-print .case-sole-tread {stroke:var(--desk);}
+.case-margin-print-1 {left:8px;top:24%;transform:rotate(12deg);}
+.case-margin-print-2 {left:14px;top:42%;transform:rotate(-5deg) scaleX(-1);}
+.case-margin-print-3 {left:6px;top:61%;transform:rotate(10deg);}
+.case-margin-print-4 {right:8px;top:35%;transform:rotate(-8deg) scaleX(-1);}
+.case-margin-print-5 {right:14px;top:54%;transform:rotate(4deg);}
+.case-margin-print-6 {right:6px;top:73%;transform:rotate(-10deg) scaleX(-1);}
+@media (max-width:1000px) {
+ .case-trail-step {flex-direction:column;align-items:flex-start;gap:8px;padding:8px;min-height:124px;}
+ .case-trail-step.is-current {padding:7px;}
+ .case-trail-step .case-sole {width:20px;height:40px;}
+ .guide-stages.case-trail {gap:8px;}
+ .case-margin-print {width:16px;}
+ .case-margin-print .case-sole {width:16px;height:32px;}
+ .case-margin-print-2,.case-margin-print-3,.case-margin-print-5,.case-margin-print-6 {display:none;}
+ .case-margin-print-1 {left:4px;}
+ .case-margin-print-4 {right:4px;}
+}
+@media (max-width:760px) {
+ .guide-stages.case-trail {gap:8px;}
+ .case-trail-step {min-height:96px;padding:8px 4px;gap:4px;}
+ .case-trail-step.is-current {padding:7px 3px;}
+ .case-trail-name {font-size:11px;line-height:1.35;overflow-wrap:normal;}
+ .case-trail-number {font-size:9px;}
+ .case-trail-progress {display:none;}
+ .case-trail-step .case-sole {width:12px;height:24px;}
+ .case-trail-label {font-size:11px;}
+}
+@media (prefers-reduced-motion:reduce) {.case-trail-step {transition:none!important;}.case-trail-step:hover {transform:none!important;}}
