@@ -1,0 +1,48 @@
+/* Full-cover optical prop. Only the handle intercepts clicks; the glass is inert. */
+.aurora-cover-tool {
+ position:absolute;z-index:7;left:72%;top:32%;width:152px;height:152px;
+ translate:-50% -50%;pointer-events:none;isolation:isolate;
+}
+.aurora-lens-probe {position:absolute;width:0;height:0;padding:0;border:0;pointer-events:none;visibility:hidden;}
+.aurora-lens-window {
+ position:relative;display:block;width:100%;height:100%;overflow:hidden;
+ border:7px solid var(--paper-edge);border-radius:50%;background:var(--paper);
+ box-shadow:inset 0 0 0 2px var(--ink),0 0 0 2px var(--ink),8px 12px 12px color-mix(in srgb,var(--night) 60%,transparent);
+ pointer-events:none;
+}
+.aurora-lens-content {position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;}
+.aurora-cover-snapshot.hero {
+ position:absolute!important;left:0!important;top:0!important;max-width:none!important;
+ min-width:0!important;min-height:0!important;margin:0!important;
+ transform:none!important;translate:none!important;scale:none!important;
+ animation:none!important;transition:none!important;pointer-events:none!important;
+ box-shadow:none!important;
+}
+.aurora-cover-snapshot * {pointer-events:none!important;animation:none!important;transition:none!important;}
+.aurora-lens-window::after {
+ content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--paper-light) 25%,transparent),transparent 38% 72%,color-mix(in srgb,var(--cold) 15%,transparent));
+ box-shadow:inset 3px 4px 8px color-mix(in srgb,var(--night) 45%,transparent);
+}
+.aurora-lens-handle {
+ position:absolute;left:calc(50% - 13px);top:calc(100% - 4px);width:26px;height:80px;
+ padding:0;border:2px solid var(--ink);border-radius:3px 3px 8px 8px;
+ background:linear-gradient(90deg,var(--ink),var(--desk) 38%,var(--paper-edge) 45%,var(--desk) 55%);
+ box-shadow:4px 6px 6px color-mix(in srgb,var(--night) 45%,transparent);
+ transform:rotate(-30deg);transform-origin:50% 0;
+ pointer-events:auto;cursor:grab;touch-action:none;
+ transition:box-shadow 240ms ease-out;
+}
+.aurora-lens-handle::before {content:'';position:absolute;inset:-12px;}
+.aurora-lens-handle:active {cursor:grabbing;}
+.aurora-lens-handle:focus-visible {outline:3px solid var(--evidence-red);outline-offset:6px;border-radius:8px;box-shadow:0 0 0 8px var(--paper-light);}
+.aurora-lens-grip {position:absolute;inset:16px 3px 8px;border-block:1px solid var(--paper-edge);pointer-events:none;}
+.aurora-cover-tool.is-inspecting .aurora-lens-window {box-shadow:inset 0 0 0 2px var(--ink),0 0 0 2px var(--ink),10px 14px 14px color-mix(in srgb,var(--night) 65%,transparent);}
+@media (max-width:760px) {
+ .aurora-cover-tool {width:112px;height:112px;}
+ .aurora-lens-window {border-width:6px;}
+ .aurora-lens-handle {width:24px;left:calc(50% - 12px);height:64px;}
+}
+@media (prefers-reduced-motion:reduce) {.aurora-lens-handle {transition:none;}}
+
+.hero-copy>.cover-lens-instructions {max-width:440px;margin:16px 0 24px;font:12px/1.6 var(--label-font);}

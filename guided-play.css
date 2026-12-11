@@ -1,0 +1,47 @@
+/* An optional field note: one next action, with the player in control. */
+.play-guide {
+ position:relative;min-width:0;margin:0 8px 40px;padding:24px 32px;
+ color:var(--ink);background:var(--sticky);background-image:var(--grain);
+ border-top:1px solid var(--paper-edge);transform:rotate(-.35deg);
+ box-shadow:2px 3px 0 var(--paper-edge),8px 12px 12px -6px var(--ink);
+}
+.play-guide::before {content:'';position:absolute;top:-8px;left:40px;width:64px;height:20px;transform:rotate(-3deg);background:color-mix(in srgb,var(--paper-light) 75%,transparent);pointer-events:none;}
+.guide-topline {display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:16px;}
+.guide-count {font:12px/1.6 var(--label-font);}
+.play-guide h2 {font:700 32px/1.15 var(--title-font);letter-spacing:-.3px;margin:16px 0;}
+.play-guide p {font:17.5px/1.6 var(--body-font);margin:0 0 16px;}
+.guide-stages {display:flex;gap:8px 24px;flex-wrap:wrap;list-style:none;padding:0;margin:0;}
+.guide-stages li {font:12px/1.6 var(--label-font);border-bottom:2px solid transparent;padding:4px 0;}
+.guide-stages li[aria-current] {border-bottom-color:var(--evidence-red);}
+.guide-stages li span {font-weight:700;}
+.guide-actions {display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:16px;}
+.guide-actions button {max-width:100%;text-align:left;overflow-wrap:anywhere;}
+.guide-actions .primary {background-color:var(--paper-light);}
+.guide-more {margin-top:24px;border-top:1px solid var(--paper-edge);padding-top:8px;}
+.guide-more summary {color:var(--ink);font:14px/1.6 var(--label-font);padding:12px 0;min-height:44px;}
+.guide-optional {display:flex;flex-wrap:wrap;gap:16px;margin:8px 0 16px;}
+.guide-optional button {min-height:44px;max-width:100%;padding:12px 16px;text-align:left;overflow-wrap:anywhere;}
+.play-guide .guide-freedom {margin:24px 0 0;padding-top:8px;border-top:1px solid var(--paper-edge);font:12px/1.6 var(--label-font);}
+@media (max-width:1000px) {.play-guide {padding:24px;}}
+@media (max-width:760px) {
+ .play-guide {margin:0 0 32px;padding:24px;transform:rotate(-.2deg);}
+ .guide-topline {display:block;}
+ .guide-topline .micro {display:block;margin-bottom:8px;}
+ .guide-stages {display:grid;grid-template-columns:1fr;gap:0;}
+ .guide-stages li {width:fit-content;max-width:100%;}
+ .play-guide h2 {font-size:30px;}
+ .guide-actions {display:grid;grid-template-columns:minmax(0,1fr);}
+ .guide-actions button,.guide-optional button {width:100%;}
+ .guide-optional {display:grid;grid-template-columns:minmax(0,1fr);}
+}
+
+/* Keep the first clue action within reach on a small screen. */
+@media (max-width:760px) {
+ .sidebar {gap:0;padding:16px 16px 48px;}
+ .sidebar>.eyebrow,.sidebar>.side-note {display:none;}
+ .side-nav {flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:0 4px 4px;gap:8px;}
+ .side-nav button {flex:0 0 auto;min-height:44px;padding:8px;font-size:11px;white-space:nowrap;}
+ .sidebar>.text-button {position:absolute;right:16px;bottom:8px;min-height:32px;padding:0;font-size:11px;}
+ .guide-stages {display:flex;flex-wrap:nowrap;gap:8px;}
+ .guide-stages li {flex:1;min-width:0;width:auto;font-size:11px;line-height:1.4;padding-bottom:8px;}
+}

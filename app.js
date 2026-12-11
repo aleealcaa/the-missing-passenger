@@ -18,12 +18,55 @@ function render(focus=false){
  if(focus){$('#main').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
 }
 function renderHome(){
- $('#main').innerHTML=`<section class="hero"><div class="hero-copy"><span class="eyebrow">CASE NO. 07 &nbsp; / &nbsp; MV AURORA</span><h1>The Missing<br><em>Passenger.</em></h1><p>Everyone saw her board.<br>Nobody saw her leave.</p><p>A final night at sea. A missing passenger. A story that doesn’t quite add up. The evidence is yours to examine. What happens next is yours to decide.</p><button class="primary" data-action="start">${state.started?'Resume file':'Open file'} <span aria-hidden="true">↗</span></button><div class="small-note">15–25 minutes · 12 pieces of evidence · 3 endings</div>${state.started?'<button class="text-button" data-action="restart">Start a new file</button>':''}</div><div class="hero-image"><img src="${asset(1)}" alt="Elena enjoying the farewell party aboard the Aurora." fetchpriority="high"><button type="button" class="cover-magnifier" aria-label="Magnify the cover photograph. Move your pointer, drag on touch screens, or use arrow keys to inspect." title="Move or drag to inspect. Arrow keys move the lens."><span class="cover-glass" aria-hidden="true"></span></button><span class="stamp">CASE OPEN</span><div class="hero-caption">The farewell party. Before everything changed.<span>MV AURORA / MEDITERRANEAN SEA</span></div></div></section><div class="case-strip"><div><span>THE PASSENGER</span><strong>Elena Vidal, 23</strong></div><div><span>LAST KNOWN LOCATION</span><strong>Aboard the Aurora</strong></div><div><span>YOUR ROLE</span><strong>Independent investigator</strong></div><div><span>THE QUESTION</span><strong>What really happened?</strong></div></div><section class="intro-bottom"><div><span class="eyebrow">NOT EVERY CLUE TELLS THE WHOLE STORY</span><h2>A photograph can hide<br>as much as it reveals.</h2></div><div class="steps"><div><span>01</span><h3>Look closer</h3><p>Enlarge photographs. Read between the lines.</p></div><div><span>02</span><h3>Make connections</h3><p>Compare accounts. Decide whom to trust.</p></div><div><span>03</span><h3>Choose your truth</h3><p>Your decisions determine the ending.</p></div></div></section>`;
- initCoverMagnifier();
+ $('#main').innerHTML=`<section class="hero"><div class="hero-copy"><span class="eyebrow">CASE NO. 07 &nbsp; / &nbsp; MV AURORA</span><h1>The Missing<br><em>Passenger.</em></h1><p>Everyone saw her board.<br>Nobody saw her leave.</p><p>A final night at sea. A missing passenger. A story that doesn’t quite add up. The evidence is yours to examine. What happens next is yours to decide.</p><button class="primary" data-action="start">${state.started?'Resume file':'Open file'} <span aria-hidden="true">↗</span></button><div class="small-note">15–25 minutes · 12 pieces of evidence · 3 endings</div><p class="cover-lens-instructions">Move across the cover to inspect. On a phone, drag the magnifier’s handle.</p>${state.started?'<button class="text-button" data-action="restart">Start a new file</button>':''}</div><div class="hero-image"><img src="${asset(1)}" alt="Elena enjoying the farewell party aboard the Aurora." fetchpriority="high"><span class="stamp">CASE OPEN</span><div class="hero-caption">The farewell party. Before everything changed.<span>MV AURORA / MEDITERRANEAN SEA</span></div></div></section><div class="case-strip"><div><span>THE PASSENGER</span><strong>Elena Vidal, 23</strong></div><div><span>LAST KNOWN LOCATION</span><strong>Aboard the Aurora</strong></div><div><span>YOUR ROLE</span><strong>Independent investigator</strong></div><div><span>THE QUESTION</span><strong>What really happened?</strong></div></div><section class="intro-bottom"><div><span class="eyebrow">NOT EVERY CLUE TELLS THE WHOLE STORY</span><h2>A photograph can hide<br>as much as it reveals.</h2></div><div class="steps"><div><span>01</span><h3>Look closer</h3><p>Enlarge photographs. Read between the lines.</p></div><div><span>02</span><h3>Make connections</h3><p>Compare accounts. Decide whom to trust.</p></div><div><span>03</span><h3>Choose your truth</h3><p>Your decisions determine the ending.</p></div></div></section>`;
+ window.AuroraCoverLens?.mount();
 }
 const navs=[['evidence','◈','Evidence room'],['witnesses','◎','Witnesses'],['timeline','◷','Timeline'],['notebook','▤','Your notebook'],['conclusion','↗','Close the case']];
+/* Optional guidance points to the next task without choosing an ending. */
+function guideControl(label,attrs,kind='secondary',primary=false){return `<button class="${kind}" ${attrs}${primary?' data-guide-primary':''}>${label}</button>`;}
+function guidedObjective(){
+ const count=Math.min(state.seen.length,4);
+ const next=EVIDENCE.find(e=>available(e)&&!viewed(e.id));
+ let title,body,button;
+ if(state.chapter===1){
+  if(count<4){
+   title=state.seen.length?'Keep looking.':'Start with one clue.';
+   body='Open any four files. Inspect the image or read its transcript, then close it to return here.';
+   button=next?guideControl(`Open ${state.seen.length?'next':'first'} clue: ${esc(next.title)}`,`data-evidence="${next.id}"`,'primary',true):guideControl('Browse the evidence','data-go="evidence"','primary',true);
+  }else{
+   title='The search can move forward.';
+   body='Four files reviewed. Follow the search for the next part of the case, or keep inspecting the ship first.';
+   button=guideControl('Continue the search','data-action="rescue"','primary',true);
+  }
+ }else{
+  const keyFiles=[8,9,10,6,11],pending=keyFiles.find(id=>!viewed(id));
+  if(pending){
+   const file=EVIDENCE.find(e=>e.id===pending);
+   title='Check the new leads.';
+   body='Compare the message, boat movements, camera report and new island leads. You can question witnesses or review your choices at any time.';
+   button=guideControl(`Inspect: ${esc(file.title)}`,`data-evidence="${file.id}"`,'primary',true);
+  }else{
+   title=state.tab==='conclusion'?'The decision is yours.':'Choose what happens next.';
+   body='You have checked the main leads. Read the three ways to close the case, or keep investigating to open more options. Each decision has a confirmation step.';
+   button=state.tab==='conclusion'?guideControl('Review more evidence','data-go="evidence"','secondary',true):guideControl('See the three choices','data-go="conclusion"','primary',true);
+  }
+ }
+ const optional=[];
+ if(state.chapter===2){
+  const witness=(label,key)=>guideControl(label,state.tab==='witnesses'?`data-talk="${key}"`:'data-go="witnesses"');
+  if(!state.listened)optional.push(witness('Give Elena time to speak','elena-listen'));
+  else if(!state.trust&&[9,10,11].every(viewed))optional.push(witness('Discuss the records with Elena','elena-records'));
+  else if(!state.trust){const missing=[9,10,11].find(id=>!viewed(id));optional.push(guideControl('Check the records before speaking privately',`data-evidence="${missing}"`));}
+  if(state.trust&&!viewed(12))optional.push(guideControl('Read Elena’s signed statement','data-evidence="12"'));
+  if(viewed(11)&&!state.manager)optional.push(witness('Hear the security manager’s offer','manager-records'));
+  if(!state.backup&&state.seen.length)optional.push(guideControl('Secure copies of your reviewed evidence','data-action="backup"'));
+  if(next)optional.push(guideControl('Open another unread clue',`data-evidence="${next.id}"`));
+ }
+ const active=state.chapter===1?0:state.tab==='conclusion'?2:1;
+ return `<section class="play-guide" aria-labelledby="guide-title"><div class="guide-topline"><span class="micro">SUGGESTED NEXT STEP</span><span class="guide-count" role="status" aria-live="polite">${state.chapter===1?`${count} / 4 files to continue`:`${state.seen.length} / 12 files reviewed`}</span></div><ol class="guide-stages" aria-label="How the investigation works">${['Inspect clues','Question witnesses','Choose an ending'].map((name,i)=>`<li${i===active?' aria-current="step"':''}><span aria-hidden="true">0${i+1}</span> ${name}</li>`).join('')}</ol><h2 id="guide-title">${title}</h2><p>${body}</p><div class="guide-actions">${button}${state.chapter===2&&state.tab!=='conclusion'?guideControl('Review available choices','data-go="conclusion"'):state.chapter===1&&state.tab!=='evidence'?guideControl('Browse all clues','data-go="evidence"'):''}</div>${optional.length?`<details class="guide-more"><summary>Keep investigating — optional next steps</summary><div class="guide-optional">${optional.join('')}</div></details>`:''}<p class="guide-freedom">Explore in any order. You choose the ending.</p></section>`;
+}
 function renderWorkspace(){
- $('#main').innerHTML=`<div class="workspace"><aside class="sidebar"><span class="eyebrow">CASE ARCHIVE / 07</span><nav class="side-nav" aria-label="Investigation">${navs.map(([id,icon,label])=>`<button data-tab="${id}" class="${state.tab===id?'active':''}" ${state.tab===id?'aria-current="page"':''}><b aria-hidden="true">${icon}</b>${label}</button>`).join('')}</nav>${progress()}<button class="text-button" data-action="restart">↺ &nbsp; Restart case</button></aside><section class="board">${tabContent()}</section></div>`;
+ $('#main').innerHTML=`<div class="workspace"><aside class="sidebar"><span class="eyebrow">CASE ARCHIVE / 07</span><nav class="side-nav" aria-label="Investigation">${navs.map(([id,icon,label])=>`<button data-tab="${id}" class="${state.tab===id?'active':''}" ${state.tab===id?'aria-current="page"':''}><b aria-hidden="true">${icon}</b>${label}</button>`).join('')}</nav>${progress()}<button class="text-button" data-action="restart">↺ &nbsp; Restart case</button></aside><section class="board">${guidedObjective()}${tabContent()}</section></div>`;
 }
 function heading(kicker,title,desc){return `<div class="board-head"><div><span class="eyebrow">${kicker}</span><h1>${title}</h1><p>${desc}</p></div><span class="case-status">${state.chapter===1?'MISSING PERSON':'PASSENGER LOCATED'}</span></div>`;}
 function tabContent(){return ({evidence:evidenceRoom,witnesses:witnesses,timeline:timeline,notebook:notebook,conclusion:conclusion}[state.tab]||evidenceRoom)();}
@@ -125,7 +168,7 @@ function renderEnding(){const e=ENDINGS[state.ending];$('#main').innerHTML=`<sec
 function downloadNotes(){const lines=['THE MISSING PASSENGER — YOUR CASE NOTES','',state.notes||'(No notes entered.)','','REVIEWED EVIDENCE',...state.seen.map(n=>{const e=EVIDENCE.find(e=>e.id===n);return `E-${String(n).padStart(2,'0')}: ${e.title}\n${e.text}`;}),'',`Evidence copies secured in game: ${state.backup?'Yes':'No'}`];const blob=new Blob([lines.join('\n\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='aurora-case-notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function action(name){switch(name){
  case 'start':state.started=true;home=false;save();render(true);break;
- case 'help':showMessage('File-handling instructions',`<ol><li>Inspect the files in the evidence room. Use the zoom controls for photographs and documents. Transcripts are available for every file.</li><li>Review four files, then follow the search to begin chapter two.</li><li>Question witnesses. Specific evidence opens new questions. Listen to Elena before presenting the records.</li><li>Pin clues and write notes. Secure copies in your notebook before submitting a case.</li><li>Choose an action under “Close the case”. Every choice has a confirmation step. There are three endings to discover.</li></ol><p>Progress is saved on this browser when storage is available. You can download your notes. No account or personal information is required.</p><p>Content note: disappearance, threats, and non-graphic bruises. No jump scares or autoplay audio.</p>`);break;
+ case 'help':showMessage('File-handling instructions',`<ol><li><strong>Open a clue.</strong> Click a photograph or document. Use + to enlarge it, or open its transcript. Close the viewer to return to the desk.</li><li><strong>Follow your next step.</strong> The note at the top tells you what you can do next. After four files, choose “Continue the search” or “Follow the search” to begin chapter two.</li><li><strong>Ask and compare.</strong> Open “Witnesses” to ask questions. Some questions unlock after you read the relevant clues. You can pin files and keep notes.</li><li><strong>Make your decision.</strong> Open “Close the case” to see three possible actions and what each still needs. You can keep investigating before confirming.</li></ol><p>You choose the order. The guide never chooses an ending for you. To build a full submission, hear Elena’s account and secure evidence copies in your notebook.</p><p>Progress is saved on this browser when storage is available. You can download your notes. No account or personal information is required.</p><p>Content note: disappearance, threats, and non-graphic bruises. No jump scares or autoplay audio.</p>`);break;
  case 'credits':showMessage('Chain of custody / Credits',`<span class="eyebrow">VISUAL STORYTELLING / INTERACTIVE PIECE</span><p><strong>The Missing Passenger</strong> is a fictional mystery about appearances, evidence and who gets to control a public story.</p><h3>Images & development</h3><p>The 15 photographs, fictional documents and ending images were supplied by the project team. AI tools were used in this chat to develop the story, generate and edit visual assets, and help build the website.</p><p>Some visuals were developed from supplied reference photographs. Reference-image ownership and any required permissions should be recorded by the team before public distribution. The team’s final credits should name each member and their contribution.</p><h3>Reading the evidence fairly</h3><p>All characters, company records, news outlets and events belong to the fictional case. An outfit, a damaged object or an unauthorized trip cannot establish guilt on its own. Witness accounts should be compared with independent records.</p><h3>Accessibility</h3><p>All evidence includes a text transcript. Images open in a keyboard-accessible viewer with zoom controls. The story has no timed choices. Motion follows your device preferences.</p>`);break;
  case 'close':closeEvidence();break;
  case 'close-message':closeMessage();break;
@@ -159,56 +202,3 @@ document.addEventListener('submit',e=>{if(e.target.id!=='submission-form')return
 $('#viewer').addEventListener('cancel',e=>{e.preventDefault();closeEvidence();});
 $('#message-dialog').addEventListener('cancel',e=>{e.preventDefault();closeMessage();});
 render();
-
-
-/* Cover-only optical prop. No game state, evidence or choices are changed. */
-function initCoverMagnifier(){
- const frame=$('.hero-image'),photo=frame?.querySelector('img'),lens=frame?.querySelector('.cover-magnifier');
- if(!photo||!lens)return;
- const glass=lens.querySelector('.cover-glass');
- let x=.76,y=.36,dragging=false;
- function position(){
-  if(!photo.naturalWidth)return;
-  const w=photo.clientWidth,h=photo.clientHeight,zoom=2.2;
-  const scale=Math.max(w/photo.naturalWidth,h/photo.naturalHeight);
-  const sw=photo.naturalWidth*scale,sh=photo.naturalHeight*scale;
-  // Match the cover image's object-position, including its mobile crop.
-  const object=getComputedStyle(photo).objectPosition.split(' ').map(parseFloat);
-  const ox=(sw-w)*(object[0]/100),oy=(sh-h)*(object[1]/100);
-  const radius=lens.clientWidth/2;
-  const edge=lens.offsetWidth*.6;
-  const cx=Math.max(edge,Math.min(w-edge-16,x*w));
-  const cy=Math.max(edge,Math.min(h-edge,y*h));
-  lens.style.left=(photo.offsetLeft+cx)+'px';
-  lens.style.top=(photo.offsetTop+cy)+'px';
-  glass.style.backgroundImage=`url("${photo.currentSrc||photo.src}")`;
-  glass.style.backgroundSize=`${sw*zoom}px ${sh*zoom}px`;
-  glass.style.backgroundPosition=`${radius-(x*w+ox)*zoom}px ${radius-(y*h+oy)*zoom}px`;
- }
- function move(event){
-  const rect=photo.getBoundingClientRect();
-  x=Math.max(.08,Math.min(.92,(event.clientX-rect.left)/rect.width));
-  y=Math.max(.08,Math.min(.92,(event.clientY-rect.top)/rect.height));
-  position();
- }
- frame.addEventListener('pointermove',event=>{
-  if(event.pointerType==='mouse'||dragging){lens.classList.add('is-inspecting');move(event);}
- });
- frame.addEventListener('pointerleave',()=>{if(!dragging&&document.activeElement!==lens)lens.classList.remove('is-inspecting');});
- lens.addEventListener('pointerdown',event=>{
-  dragging=true;lens.classList.add('is-inspecting');lens.setPointerCapture(event.pointerId);event.preventDefault();
- });
- lens.addEventListener('pointerup',()=>{dragging=false;});
- lens.addEventListener('pointercancel',()=>{dragging=false;lens.classList.remove('is-inspecting');});
- lens.addEventListener('focus',()=>{lens.classList.add('is-inspecting');position();});
- lens.addEventListener('blur',()=>lens.classList.remove('is-inspecting'));
- lens.addEventListener('keydown',event=>{
-  const steps={ArrowLeft:[-.04,0],ArrowRight:[.04,0],ArrowUp:[0,-.04],ArrowDown:[0,.04]};
-  if(steps[event.key]){event.preventDefault();x=Math.max(.08,Math.min(.92,x+steps[event.key][0]));y=Math.max(.08,Math.min(.92,y+steps[event.key][1]));position();}
-  if(event.key==='Escape'){lens.classList.remove('is-inspecting');lens.blur();}
- });
- if(photo.complete)position();else photo.addEventListener('load',position,{once:true});
- const observer=new ResizeObserver(()=>{if(!photo.isConnected){observer.disconnect();return;}position();});observer.observe(photo);
- // The home screen is replaced by the existing renderer when the file opens.
- lens.addEventListener('click',()=>lens.classList.add('is-inspecting'));
-}
