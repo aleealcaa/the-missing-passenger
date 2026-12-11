@@ -6,12 +6,22 @@
   <meta name="description" content="A passenger disappears. An island holds a secret. Investigate the Aurora through photographs, witness accounts and documents in this interactive mystery with three endings.">
   <title>The Missing Passenger — An Aurora Mystery</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;family=Old+Standard+TT:wght@700&amp;family=Reenie+Beanie&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script><script defer src="app.js"></script>
 </head>
 <body>
+  <svg class="material-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+      <filter id="stamp-ink" x="-8%" y="-12%" width="116%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".065" numOctaves="2" result="roughness"/><feDisplacementMap in="SourceGraphic" in2="roughness" scale=".8" xChannelSelector="R" yChannelSelector="G"/></filter>
+    </defs>
+  </svg>
+
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead"><a href="#" class="brand" aria-label="The Aurora case home"><span class="brand-symbol">A<span>•</span></span><span>AURORA<span class="brand-sub">CASE ARCHIVE / 07</span></span></a><div class="header-right"><span class="desktop-only micro">AN INTERACTIVE MYSTERY</span><button class="text-button" data-action="help">How to play <span aria-hidden="true">↗</span></button></div></header>
+  <header class="masthead"><a href="#" class="brand" aria-label="The Aurora case home"><span class="brand-symbol">A<span>•</span></span><span>AURORA<span class="brand-sub">CASE ARCHIVE / 07</span></span></a><div class="header-right"><span class="desktop-only micro">INVESTIGATION FILE</span><button class="text-button" data-action="help">How to play <span aria-hidden="true">↗</span></button></div><span class="header-stamp">FICTIONAL CASE / COPY 07</span></header>
   <main id="main" tabindex="-1"></main>
   <footer><span>THE AURORA CASE · A FICTIONAL STORY</span><button class="text-button" data-action="credits">Credits & AI disclosure</button><span class="desktop-only">LOOK CLOSER. QUESTION EVERYTHING.</span></footer>
   <dialog id="viewer" aria-labelledby="viewer-title"><div class="dialog-header"><div><span id="viewer-code" class="micro"></span><h2 id="viewer-title"></h2></div><button class="icon-button" data-action="close" aria-label="Close evidence">×</button></div><div class="viewer-layout"><div class="image-panel"><div class="image-tools"><button data-action="zoom-out" aria-label="Zoom out">−</button><span id="zoom-label">100%</span><button data-action="zoom-in" aria-label="Zoom in">+</button><button data-action="fit">Fit</button><a id="original-link" target="_blank" rel="noopener">Open original ↗</a></div><div id="image-scroll"><img id="evidence-image" alt=""></div></div><aside id="evidence-info"></aside></div></dialog>
