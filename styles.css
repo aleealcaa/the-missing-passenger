@@ -447,3 +447,33 @@ body::after {animation:dust-drift 24s ease-in-out infinite alternate;}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;}
 }
+
+/* Movable brass-and-wood magnifier on the case-cover photograph. */
+.cover-magnifier {
+ position:absolute;z-index:4;width:128px;height:128px;padding:0;
+ border:7px solid var(--paper-edge);border-radius:50%;
+ background:var(--cold);color:var(--ink);translate:-50% -50%;
+ box-shadow:inset 0 0 0 2px var(--ink),0 0 0 2px var(--ink),8px 12px 12px color-mix(in srgb,var(--night) 60%,transparent);
+ transform:rotate(-28deg);transform-origin:center;cursor:grab;touch-action:none;
+ transition:scale 280ms ease-out,box-shadow 280ms ease-out;
+}
+.cover-magnifier::before {
+ content:'';position:absolute;left:calc(50% - 9px);top:calc(100% + 5px);
+ width:18px;height:72px;border:2px solid var(--ink);border-radius:3px 3px 8px 8px;
+ background:linear-gradient(90deg,var(--ink),var(--desk) 38%,var(--paper-edge) 45%,var(--desk) 55%);
+ box-shadow:4px 6px 6px color-mix(in srgb,var(--night) 45%,transparent);pointer-events:none;
+}
+.cover-glass {
+ display:block;width:100%;height:100%;border-radius:50%;background-repeat:no-repeat;
+ box-shadow:inset 3px 4px 8px color-mix(in srgb,var(--night) 55%,transparent);
+ transform:rotate(28deg);pointer-events:none;position:relative;overflow:hidden;
+}
+.cover-glass::after {content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,color-mix(in srgb,var(--paper-light) 35%,transparent),transparent 38% 70%,color-mix(in srgb,var(--cold) 24%,transparent));pointer-events:none;}
+.cover-magnifier.is-inspecting {scale:1.16;cursor:grabbing;box-shadow:inset 0 0 0 2px var(--ink),0 0 0 2px var(--ink),12px 16px 16px color-mix(in srgb,var(--night) 65%,transparent);}
+.cover-magnifier:focus-visible {outline:3px solid var(--evidence-red);outline-offset:7px;border-radius:50%;}
+@media (max-width:760px) {
+ .cover-magnifier {width:96px;height:96px;border-width:6px;}
+ .cover-magnifier::before {width:14px;left:calc(50% - 7px);height:48px;}
+ .cover-magnifier.is-inspecting {scale:1.08;}
+}
+@media (prefers-reduced-motion:reduce) {.cover-magnifier {transition:none;}}

@@ -18,7 +18,8 @@ function render(focus=false){
  if(focus){$('#main').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
 }
 function renderHome(){
- $('#main').innerHTML=`<section class="hero"><div class="hero-copy"><span class="eyebrow">CASE NO. 07 &nbsp; / &nbsp; MV AURORA</span><h1>The Missing<br><em>Passenger.</em></h1><p>Everyone saw her board.<br>Nobody saw her leave.</p><p>A final night at sea. A missing passenger. A story that doesn’t quite add up. The evidence is yours to examine. What happens next is yours to decide.</p><button class="primary" data-action="start">${state.started?'Resume file':'Open file'} <span aria-hidden="true">↗</span></button><div class="small-note">15–25 minutes · 12 pieces of evidence · 3 endings</div>${state.started?'<button class="text-button" data-action="restart">Start a new file</button>':''}</div><div class="hero-image"><img src="${asset(1)}" alt="Elena enjoying the farewell party aboard the Aurora." fetchpriority="high"><span class="stamp">CASE OPEN</span><div class="hero-caption">The farewell party. Before everything changed.<span>MV AURORA / MEDITERRANEAN SEA</span></div></div></section><div class="case-strip"><div><span>THE PASSENGER</span><strong>Elena Vidal, 23</strong></div><div><span>LAST KNOWN LOCATION</span><strong>Aboard the Aurora</strong></div><div><span>YOUR ROLE</span><strong>Independent investigator</strong></div><div><span>THE QUESTION</span><strong>What really happened?</strong></div></div><section class="intro-bottom"><div><span class="eyebrow">NOT EVERY CLUE TELLS THE WHOLE STORY</span><h2>A photograph can hide<br>as much as it reveals.</h2></div><div class="steps"><div><span>01</span><h3>Look closer</h3><p>Enlarge photographs. Read between the lines.</p></div><div><span>02</span><h3>Make connections</h3><p>Compare accounts. Decide whom to trust.</p></div><div><span>03</span><h3>Choose your truth</h3><p>Your decisions determine the ending.</p></div></div></section>`;
+ $('#main').innerHTML=`<section class="hero"><div class="hero-copy"><span class="eyebrow">CASE NO. 07 &nbsp; / &nbsp; MV AURORA</span><h1>The Missing<br><em>Passenger.</em></h1><p>Everyone saw her board.<br>Nobody saw her leave.</p><p>A final night at sea. A missing passenger. A story that doesn’t quite add up. The evidence is yours to examine. What happens next is yours to decide.</p><button class="primary" data-action="start">${state.started?'Resume file':'Open file'} <span aria-hidden="true">↗</span></button><div class="small-note">15–25 minutes · 12 pieces of evidence · 3 endings</div>${state.started?'<button class="text-button" data-action="restart">Start a new file</button>':''}</div><div class="hero-image"><img src="${asset(1)}" alt="Elena enjoying the farewell party aboard the Aurora." fetchpriority="high"><button type="button" class="cover-magnifier" aria-label="Magnify the cover photograph. Move your pointer, drag on touch screens, or use arrow keys to inspect." title="Move or drag to inspect. Arrow keys move the lens."><span class="cover-glass" aria-hidden="true"></span></button><span class="stamp">CASE OPEN</span><div class="hero-caption">The farewell party. Before everything changed.<span>MV AURORA / MEDITERRANEAN SEA</span></div></div></section><div class="case-strip"><div><span>THE PASSENGER</span><strong>Elena Vidal, 23</strong></div><div><span>LAST KNOWN LOCATION</span><strong>Aboard the Aurora</strong></div><div><span>YOUR ROLE</span><strong>Independent investigator</strong></div><div><span>THE QUESTION</span><strong>What really happened?</strong></div></div><section class="intro-bottom"><div><span class="eyebrow">NOT EVERY CLUE TELLS THE WHOLE STORY</span><h2>A photograph can hide<br>as much as it reveals.</h2></div><div class="steps"><div><span>01</span><h3>Look closer</h3><p>Enlarge photographs. Read between the lines.</p></div><div><span>02</span><h3>Make connections</h3><p>Compare accounts. Decide whom to trust.</p></div><div><span>03</span><h3>Choose your truth</h3><p>Your decisions determine the ending.</p></div></div></section>`;
+ initCoverMagnifier();
 }
 const navs=[['evidence','◈','Evidence room'],['witnesses','◎','Witnesses'],['timeline','◷','Timeline'],['notebook','▤','Your notebook'],['conclusion','↗','Close the case']];
 function renderWorkspace(){
@@ -158,3 +159,56 @@ document.addEventListener('submit',e=>{if(e.target.id!=='submission-form')return
 $('#viewer').addEventListener('cancel',e=>{e.preventDefault();closeEvidence();});
 $('#message-dialog').addEventListener('cancel',e=>{e.preventDefault();closeMessage();});
 render();
+
+
+/* Cover-only optical prop. No game state, evidence or choices are changed. */
+function initCoverMagnifier(){
+ const frame=$('.hero-image'),photo=frame?.querySelector('img'),lens=frame?.querySelector('.cover-magnifier');
+ if(!photo||!lens)return;
+ const glass=lens.querySelector('.cover-glass');
+ let x=.76,y=.36,dragging=false;
+ function position(){
+  if(!photo.naturalWidth)return;
+  const w=photo.clientWidth,h=photo.clientHeight,zoom=2.2;
+  const scale=Math.max(w/photo.naturalWidth,h/photo.naturalHeight);
+  const sw=photo.naturalWidth*scale,sh=photo.naturalHeight*scale;
+  // Match the cover image's object-position, including its mobile crop.
+  const object=getComputedStyle(photo).objectPosition.split(' ').map(parseFloat);
+  const ox=(sw-w)*(object[0]/100),oy=(sh-h)*(object[1]/100);
+  const radius=lens.clientWidth/2;
+  const edge=lens.offsetWidth*.6;
+  const cx=Math.max(edge,Math.min(w-edge-16,x*w));
+  const cy=Math.max(edge,Math.min(h-edge,y*h));
+  lens.style.left=(photo.offsetLeft+cx)+'px';
+  lens.style.top=(photo.offsetTop+cy)+'px';
+  glass.style.backgroundImage=`url("${photo.currentSrc||photo.src}")`;
+  glass.style.backgroundSize=`${sw*zoom}px ${sh*zoom}px`;
+  glass.style.backgroundPosition=`${radius-(x*w+ox)*zoom}px ${radius-(y*h+oy)*zoom}px`;
+ }
+ function move(event){
+  const rect=photo.getBoundingClientRect();
+  x=Math.max(.08,Math.min(.92,(event.clientX-rect.left)/rect.width));
+  y=Math.max(.08,Math.min(.92,(event.clientY-rect.top)/rect.height));
+  position();
+ }
+ frame.addEventListener('pointermove',event=>{
+  if(event.pointerType==='mouse'||dragging){lens.classList.add('is-inspecting');move(event);}
+ });
+ frame.addEventListener('pointerleave',()=>{if(!dragging&&document.activeElement!==lens)lens.classList.remove('is-inspecting');});
+ lens.addEventListener('pointerdown',event=>{
+  dragging=true;lens.classList.add('is-inspecting');lens.setPointerCapture(event.pointerId);event.preventDefault();
+ });
+ lens.addEventListener('pointerup',()=>{dragging=false;});
+ lens.addEventListener('pointercancel',()=>{dragging=false;lens.classList.remove('is-inspecting');});
+ lens.addEventListener('focus',()=>{lens.classList.add('is-inspecting');position();});
+ lens.addEventListener('blur',()=>lens.classList.remove('is-inspecting'));
+ lens.addEventListener('keydown',event=>{
+  const steps={ArrowLeft:[-.04,0],ArrowRight:[.04,0],ArrowUp:[0,-.04],ArrowDown:[0,.04]};
+  if(steps[event.key]){event.preventDefault();x=Math.max(.08,Math.min(.92,x+steps[event.key][0]));y=Math.max(.08,Math.min(.92,y+steps[event.key][1]));position();}
+  if(event.key==='Escape'){lens.classList.remove('is-inspecting');lens.blur();}
+ });
+ if(photo.complete)position();else photo.addEventListener('load',position,{once:true});
+ const observer=new ResizeObserver(()=>{if(!photo.isConnected){observer.disconnect();return;}position();});observer.observe(photo);
+ // The home screen is replaced by the existing renderer when the file opens.
+ lens.addEventListener('click',()=>lens.classList.add('is-inspecting'));
+}
