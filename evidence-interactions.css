@@ -25,3 +25,5 @@
 }
 @media (prefers-reduced-motion:reduce) {.ei-key {transition:none;}.ei-key:hover:not(:disabled) {transform:none;}}
 #image-scroll.is-marking-detail .player-detail-marker {pointer-events:none;}
+/* Keep the exit visible while a phone user writes a longer observation. */
+#viewer>.dialog-header {position:sticky;top:0;z-index:5;}
