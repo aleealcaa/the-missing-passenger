@@ -1,0 +1,16 @@
+/* Typewriter ribbon: labels may be imperfect; reading text stays steady. */
+:root {--title-font:'Special Elite',monospace;--label-font:'Special Elite',monospace;--body-font:'Courier Prime',monospace;--hand-font:'Reenie Beanie',cursive;}
+.stamp,.case-status,.desk-folder-tab,.desk-folder-code,.desk-folder-stamp,.eyebrow {text-shadow:.35px .25px .45px color-mix(in srgb,var(--ink) 24%,transparent);}
+.desk-folder-code {translate:0 .4px;rotate:-.25deg;}
+.desk-file-folder:nth-child(even) .desk-folder-tab {text-shadow:.4px .3px .6px color-mix(in srgb,var(--ink) 32%,transparent);}
+.desk-folder-opening {opacity:.86;}
+.typewriter-source {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}
+.typewriter-visual {white-space:pre-wrap;}
+.typewriter-target.is-typing {cursor:pointer;}
+.typewriter-skip {position:fixed;right:24px;bottom:24px;z-index:60;min-height:44px;padding:12px 16px;background:var(--sticky);color:var(--ink);border:1px solid var(--ink);box-shadow:2px 3px 0 var(--paper-edge),6px 8px 8px -4px var(--night);font:13px/1.5 var(--label-font);transform:rotate(-1deg);}
+.typewriter-skip:hover {transform:translateY(-4px) rotate(0);}
+.typewriter-skip[hidden] {display:none;}
+@media(max-width:760px){.desk-folder-name{font-size:22px;}.desk-file-toolbar h2{font-size:26px;}.typewriter-skip{right:16px;bottom:16px;max-width:70vw;}}
+@media(prefers-reduced-motion:reduce){.typewriter-visual>span{opacity:1!important;}.typewriter-skip{display:none!important;}}
+
+.ending blockquote {font:20px/1.6 var(--body-font);}

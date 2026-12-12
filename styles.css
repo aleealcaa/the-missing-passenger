@@ -4,10 +4,10 @@
   --paper:#d8c8a0; --paper-light:#e6dbba; --paper-edge:#b9a679;
   --ink:#1c1915; --evidence-red:#a4231d; --string-red:#8f1d18;
   --sticky:#e3c35a; --cold:#2f4a56;
-  --title-font:'Caveat',cursive;
-  --label-font:'Kalam',cursive;
-  --body-font:'Kalam',cursive;
-  --hand-font:'Caveat',cursive;
+  --title-font:'Special Elite',monospace;
+  --label-font:'Special Elite',monospace;
+  --body-font:'Courier Prime',monospace;
+  --hand-font:'Reenie Beanie',cursive;
   --bg:var(--night); --panel:var(--paper); --panel2:var(--paper-light);
   --line:var(--paper-edge); --text:var(--ink); --muted:var(--ink);
   --gold:var(--evidence-red); --green:var(--ink);
